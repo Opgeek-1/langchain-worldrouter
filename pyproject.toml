@@ -1,0 +1,45 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "langchain-worldrouter"
+version = "0.1.0"
+description = "LangChain integration for WorldRouter: GPT, Claude, Gemini, DeepSeek and GLM models through one OpenAI-compatible API key."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "WorldRouter", email = "support@worldclaw.ai" }]
+keywords = ["langchain", "worldrouter", "llm", "openai-compatible", "claude", "gemini", "deepseek", "glm"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+  "langchain-core>=1.0.0,<2.0.0",
+  "langchain-openai>=1.0.0,<2.0.0",
+]
+
+[project.urls]
+Homepage = "https://www.worldrouter.ai"
+Documentation = "https://www.worldrouter.ai/docs"
+Repository = "https://github.com/Opgeek-1/langchain-worldrouter"
+
+[dependency-groups]
+test = [
+  "pytest>=8",
+  "pytest-asyncio>=0.23",
+  "pytest-socket>=0.7",
+  "syrupy>=4",
+  "langchain-tests>=1.0.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["langchain_worldrouter"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+markers = ["requires: mark tests as requiring a specific library", "compile: mark placeholder test used to compile integration tests without running them"]
